@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Full Page Shot — capture intégrale (scroll interne)",
+  "short_name": "Full Page Shot",
+  "version": "1.0.0",
+  "description": "Capture d'écran complète du haut au bas, y compris pour les pages en 100vh dont le scroll se trouve dans un conteneur interne (Angular/React/Vue).",
+  "permissions": ["activeTab", "scripting", "tabs", "downloads", "offscreen", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": {
+    "default_title": "Capture complète de la page",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "capture-full-page": {
+      "suggested_key": { "default": "Alt+Shift+P" },
+      "description": "Lancer la capture complète"
+    }
+  }
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>Full Page Shot</title>
+  </head>
+  <body>
+    <header>
+      <h1>Full Page Shot</h1>
+      <p class="sub">Capture du haut au bas, même quand le scroll est dans un conteneur interne.</p>
+    </header>
+
+    <section class="target">
+      <div class="row between">
+        <span class="lbl">Zone détectée</span>
+        <button id="probe" class="link" type="button">actualiser</button>
+      </div>
+      <div id="detected" class="detected">Analyse…</div>
+      <div class="row gap">
+        <button id="pick" class="ghost" type="button">Choisir la zone manuellement</button>
+        <button id="clear" class="ghost" type="button" hidden>Revenir à l'auto</button>
+      </div>
+    </section>
+
+    <details class="opts">
+      <summary>Options</summary>
+
+      <label class="field">
+        <span>Format</span>
+        <select id="format">
+          <option value="png">PNG (sans perte)</option>
+          <option value="jpeg">JPEG (léger)</option>
+          <option value="webp">WebP</option>
+        </select>
+      </label>
+
+      <label class="field" id="qualityField">
+        <span>Qualité</span>
+        <input id="quality" type="range" min="0.5" max="1" step="0.02" value="0.92" />
+        <output id="qualityOut">92 %</output>
+      </label>
+
+      <label class="field">
+        <span>Résolution</span>
+        <select id="scaleMode">
+          <option value="device">Écran (nette, ×DPR)</option>
+          <option value="css">Standard (1×)</option>
+          <option value="half">Réduite (0,5×)</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Page très longue</span>
+        <select id="bigMode">
+          <option value="downscale">Réduire en une seule image</option>
+          <option value="split">Découper en plusieurs fichiers</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Stabilisation</span>
+        <input id="settle" type="number" min="0" max="2000" step="20" value="120" />
+        <output>ms</output>
+      </label>
+
+      <label class="check"><input id="hideFixed" type="checkbox" checked /> Masquer les éléments fixes / sticky répétés</label>
+      <label class="check"><input id="preload" type="checkbox" checked /> Pré-charger le contenu paresseux (lazy)</label>
+      <label class="check"><input id="freezeAnim" type="checkbox" checked /> Figer les animations</label>
+      <label class="check"><input id="waitImages" type="checkbox" checked /> Attendre les images</label>
+      <label class="check"><input id="saveAs" type="checkbox" /> Demander où enregistrer</label>
+    </details>
+
+    <button id="go" class="primary" type="button">Capturer la page entière</button>
+
+    <div id="status" class="status" hidden>
+      <div class="bar"><i id="bar"></i></div>
+      <p id="msg"></p>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
